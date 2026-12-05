@@ -52,6 +52,12 @@ def main() -> None:
     # characters: the file must hold one emoji and nothing else.
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(EMOJI)
+    # Self-check: the entry must be exactly one emoji, no newline and
+    # nothing else. Failing here is better than shipping a malformed
+    # entry, so read it back and compare against the chosen emoji.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
+        if f.read() != EMOJI:
+            raise SystemExit("entry.txt is not exactly one emoji")
     print("wrote entry.txt: one emoji")
 
 
